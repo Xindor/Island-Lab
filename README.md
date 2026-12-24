@@ -1,45 +1,55 @@
 # Island Lab
 
-**Динамический остров для Xiaomi HyperOS** · Android 14+ · [EVK Studio](https://evkstudio.com) · [Xindor](https://github.com/Xindor)
+A customizable Dynamic Island for Xiaomi HyperOS. Pull down from the island to open apps, use widgets, or launch a floating window without leaving the current screen.
 
-Island Lab открывает приложения и виджеты поверх текущего экрана. Потяните остров вниз, чтобы открыть панель. Листайте страницы по горизонтали, удерживайте значок приложения для выбора размера окна. Касание за пределами панели сворачивает её.
+**[Download the latest APK](https://github.com/Xindor/Island-Lab/releases/latest)** · Android 14 or later · English, Russian and Ukrainian
 
-## Первое включение
+## Get started
 
-1. Откройте Island Lab и пройдите начальную настройку. Её можно повторить через **О приложении → Начальная настройка**.
-2. Включите службу Island Lab в специальных возможностях Android и переключатель **Показывать остров**.
-3. Разрешите доступ к уведомлениям, если нужны карточки событий и согласование с системным плеером. Для Bluetooth-наушников потребуется разрешение на устройства поблизости.
-4. Если HyperOS останавливает службу в фоне, проверьте автозапуск и контроль активности в настройках приложения.
+1. Install the signed APK from [Releases](https://github.com/Xindor/Island-Lab/releases) and open Island Lab.
+2. Follow the setup guide to enable the Island Lab accessibility service and turn on the island.
+3. Allow notification access for event cards and media detection. Grant Nearby Devices access for Bluetooth headphones.
+4. If the island disappears in the background, check autostart and battery restrictions for Island Lab in HyperOS.
 
-## Панель
+You can replay setup from **About**. To update, install a newer APK signed with the same certificate. If you used a debug build, export your settings before uninstalling it.
 
-В разделе **Панель острова** соберите раскладку на сетке 5 × 4. Перетащите элемент к краю для переноса на соседнюю страницу. Для виджетов доступны разные размеры. Если под новый размер не хватает места, сначала освободите соседние ячейки.
+## Using the panel
 
-- **Island Lab** — часы, циферблат, календарь, батарея, хранилище, сводка, фото, поиск, погода, поворот экрана и список приложений.
-- **Xiaomi и Android** — виджеты, которые поставщики предоставляют через Android AppWidget. Состав и возможность повторной настройки зависят от приложения. Потяните за полоску сверху, чтобы увеличить каталог.
+| Gesture | Action |
+| --- | --- |
+| Pull down on the island | Open the panel |
+| Swipe left or right | Switch pages |
+| Hold an app icon | Choose how to open the app |
+| Drag an item to the edge in the layout editor | Move it to another page |
+| Pull up on the widget catalog handle | Expand the catalog |
+| Tap outside the panel | Collapse the island |
 
-В настройках панели можно менять масштаб значков, подписи, оттенок, размытие и скорость раскрытия. Удержание ярлыка предлагает несколько вариантов запуска. Итоговое положение и размер окна определяет прошивка.
+Arrange apps and widgets on a 5 × 4 grid. Leave adjacent cells free when enlarging a widget. Adjust icon size, labels, tint, blur and opening speed in panel settings.
 
-## События
+Built-in widgets include digital and analog clocks, calendar, battery, storage, a dashboard, photos, search, weather, rotation controls and an app drawer. Xiaomi and third-party widgets appear when their providers expose them through Android AppWidget. Each provider determines which settings are available.
 
-Остров показывает звонки, наушники, загрузки и запись экрана. Во время воспроизведения он может уступать место системной карточке. Для зарядки есть автоматический выбор и ручные профили. Если телефон не сообщает данные о мощности, выберите профиль вручную.
+## Events and compatibility
 
-На экране блокировки приложение запрашивает показ чёрного острова без управления. Видимость на Always On Display и работа размытия зависят от HyperOS. Анимации настраивались на Xiaomi 14T Pro с HyperOS 4.
+Island Lab displays calls, headphones, downloads and screen recording. It can hide during media playback to leave room for the system player. If automatic charging detection does not match your phone, select a charging profile manually.
 
-## Данные и перенос
+Animations were tuned on a Xiaomi 14T Pro running HyperOS 4. Floating window size and placement, background blur and Always On Display visibility depend on the firmware. On the lock screen, Island Lab requests a plain black island without controls.
 
-Служба специальных возможностей выводит панель. Чтение содержимого окон и выполнение жестов отключены в её конфигурации. Для распознавания событий приложение обрабатывает уведомления и состояние медиасессий. Поисковая строка передаёт запрос браузеру или поисковому приложению.
+## Privacy and backups
 
-В **О приложении** можно экспортировать и восстановить настройки. В файле есть идентификаторы приложений из раскладки. Храните его у себя. После переустановки потребуется заново выдать разрешения, привязать системные виджеты и выбрать фотографии.
+The accessibility service draws the panel. Its configuration disables window content retrieval and gesture injection. Event detection uses notifications and media session state. Search queries go to the selected browser or search app.
 
-## Сборка
+Export or restore settings from **About**. Keep backups private because they include app identifiers from your layout. After reinstalling, grant permissions again, reconnect system widgets and reselect photos.
 
-Нужны JDK 21 и Android SDK 37. Путь к SDK задайте через `ANDROID_HOME` или локальный `local.properties`.
+## Build from source
 
-```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+Use JDK 21 and Android SDK 37. Set `ANDROID_HOME` or specify the SDK path in `local.properties`.
+
+```sh
+./gradlew :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
 ```
 
-Результат — `app/build/outputs/apk/release/app-release-unsigned.apk`. Релиз подписывается отдельно. Ключи и пароли в репозиторий не входят. Для локальной разработки используйте `:app:assembleDebug`. У сборок с разными сертификатами нет прямого обновления друг поверх друга.
+On Windows, use `.\gradlew.bat` instead of `./gradlew`. The unsigned APK is written to `app/build/outputs/apk/release/app-release-unsigned.apk`. Sign it separately or use `:app:assembleDebug` for local development.
 
-Интерфейс построен на Kotlin, Jetpack Compose, Miuix и Android Views. Сведения о зависимостях и об изучении поведения Dynamic Motion 2.5 доступны в разделе **О приложении → Лицензии**.
+## Credits
+
+Created by [Xindor](https://github.com/Xindor) at [EVK Studio](https://evkstudio.com). Built with Kotlin, Jetpack Compose, Miuix and Android Views. See **About → Licenses** for third-party notices and details about Dynamic Motion 2.5 as a design reference.
