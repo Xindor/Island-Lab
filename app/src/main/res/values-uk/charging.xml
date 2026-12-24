@@ -1,0 +1,4 @@
+<resources>
+    <string name="lab_charge_max_notification">MAX · сповіщення</string>
+    <string name="lab_charge_fast_notification">Швидка · сповіщення</string>
+</resources>

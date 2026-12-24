@@ -1,0 +1,4 @@
+<resources>
+    <string name="lab_charge_max_notification">MAX · notification</string>
+    <string name="lab_charge_fast_notification">Fast · notification</string>
+</resources>

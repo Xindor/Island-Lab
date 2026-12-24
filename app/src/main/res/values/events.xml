@@ -1,0 +1,8 @@
+<resources>
+    <string name="record_tap">Tap while recording</string>
+    <string name="record_card">Recording card</string>
+    <string name="record_panel">Island panel</string>
+    <string name="record_original">Recorder</string>
+    <string name="record_hint">Recorder uses the notification tap action if available. Hold the island to view recording controls.</string>
+    <string name="recorder_unavailable">Recorder action unavailable</string>
+</resources>

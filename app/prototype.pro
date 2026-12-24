@@ -1,0 +1,2 @@
+-keepattributes SourceFile,LineNumberTable
+-keep enum studio.evk.islandlab.** { *; }

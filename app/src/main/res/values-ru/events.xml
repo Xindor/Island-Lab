@@ -1,0 +1,8 @@
+<resources>
+    <string name="record_tap">Нажатие во время записи</string>
+    <string name="record_card">Карточка записи</string>
+    <string name="record_panel">Панель острова</string>
+    <string name="record_original">Рекордер</string>
+    <string name="record_hint">Рекордер открывается через действие уведомления, если оно доступно. Удерживайте остров для управления записью.</string>
+    <string name="recorder_unavailable">Рекордер не предоставил действие</string>
+</resources>
