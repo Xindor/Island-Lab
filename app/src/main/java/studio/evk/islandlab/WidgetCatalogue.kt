@@ -78,7 +78,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -535,14 +535,13 @@ fun WidgetCatalogue(
     val xiaomiMatches = remember(query, xiaomiAll) { filterFamilies(xiaomiAll) }
     val androidMatches = remember(query, androidAll) { filterFamilies(androidAll) }
 
-    val configuration = LocalConfiguration.current
+    val screen = (LocalWindowInfo.current.containerSize.height / density).roundToInt()
     val listState = rememberLazyListState()
     LaunchedEffect(query,category) { listState.scrollToItem(0) }
     val categories = listOf(tr(R.string.ui_cat_island_lab),tr(R.string.ui_cat_xiaomi),tr(R.string.ui_cat_android))
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown=true }
-    val compact=if(configuration.screenHeightDp<520) .76f else .66f
-    val screen=configuration.screenHeightDp
+    val compact=if(screen<520) .76f else .66f
     val extent=(screen*(.94f-compact)*density).coerceAtLeast(1f)
     var dragging by remember { mutableStateOf(false) }
     val fraction by animateFloatAsState(

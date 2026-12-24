@@ -42,7 +42,7 @@ Export or restore settings from **About**. Keep backups private because they inc
 
 ## Build from source
 
-Use JDK 21 and Android SDK 37. Set `ANDROID_HOME` or specify the SDK path in `local.properties`.
+Use JDK 21 and Android SDK Platform 37.1 (`platforms;android-37.1`). Set `ANDROID_HOME` or specify the SDK path in `local.properties`.
 
 ```sh
 ./gradlew :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
@@ -53,3 +53,9 @@ On Windows, use `.\gradlew.bat` instead of `./gradlew`. The unsigned APK is writ
 ## Credits
 
 Created by [Xindor](https://github.com/Xindor) at [EVK Studio](https://evkstudio.com). Built with Kotlin, Jetpack Compose, Miuix and Android Views. See **About → Licenses** for third-party notices and details about Dynamic Motion 2.5 as a design reference.
+
+## License
+
+Copyright 2026 Xindor (EVK Studio). Island Lab is licensed under the [Apache License 2.0](LICENSE).
+
+Dependencies retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.md) for the libraries included in the Android build.

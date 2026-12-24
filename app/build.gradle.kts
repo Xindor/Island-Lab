@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "studio.evk.islandlab"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
     bundle.language.enableSplit = false
     defaultConfig {
         applicationId = "studio.evk.islandlab"
@@ -34,12 +34,12 @@ android {
     }
 }
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.08.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.animation:animation")
-    implementation("androidx.activity:activity-compose:1.13.0")
-    implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation("androidx.core:core-ktx:1.20.0")
     val miuix = "0.9.4"
     for (module in listOf("ui", "preference", "squircle", "blur", "nav")) {
         implementation("top.yukonga.miuix.kmp:miuix-$module-android:$miuix")

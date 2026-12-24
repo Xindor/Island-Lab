@@ -14,6 +14,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.foundation.Canvas as ComposeCanvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -78,7 +79,7 @@ fun toolLabel(key: String): String = when (key) {
 fun Context.openQuickSearch(query: String, engine: SearchEngine = lab.config.searchEngine): String {
     val trimmed = query.trim()
     val url = engine.urlFor(trimmed)
-    val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    val viewIntent = Intent(Intent.ACTION_VIEW, url.toUri())
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     if (runCatching { startActivity(viewIntent) }.isSuccess) {
         return if (trimmed.isEmpty()) tr(R.string.lab_browser_opened) else tr(R.string.lab_browser_search)
@@ -134,7 +135,7 @@ fun Context.openWeatherShortcut(): String {
         if (runCatching { startActivity(intent) }.isSuccess) return tr(R.string.lab_weather_opened)
     }
     val forecastUrl = "https://www.google.com/search?q=" + Uri.encode(tr(R.string.lab_weather_338))
-    val browser = Intent(Intent.ACTION_VIEW, Uri.parse(forecastUrl))
+    val browser = Intent(Intent.ACTION_VIEW, forecastUrl.toUri())
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     if (runCatching { startActivity(browser) }.isSuccess) return tr(R.string.lab_browser_forecast)
     return tr(R.string.lab_couldn_t_open_weather)

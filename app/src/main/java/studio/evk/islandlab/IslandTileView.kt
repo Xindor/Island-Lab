@@ -1,5 +1,7 @@
 package studio.evk.islandlab
 
+import androidx.core.graphics.withSave
+
 import android.content.Context
 import android.graphics.*
 import android.graphics.drawable.Drawable
@@ -31,6 +33,7 @@ fun TilePreview(id:String,modifier:Modifier) {
 }
 
 class IslandTileView(context:Context,private val id:String):View(context) {
+    constructor(context: Context) : this(context, ANALOG_KEY)
     private val ink=android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textAlign=Paint.Align.CENTER }
     private val bold=Typeface.create(Typeface.SANS_SERIF,700,false)
     private val medium=Typeface.create(Typeface.SANS_SERIF,500,false)
@@ -148,34 +151,34 @@ class IslandTileView(context:Context,private val id:String):View(context) {
         ink.style=Paint.Style.FILL
     }
     private fun Canvas.dial(x:Float,y:Float,s:Float) {
-        save()
-        translate(x,y)
-        ink.strokeCap=Paint.Cap.ROUND
-        for(i in 0..59) {
-            val hour=i%5==0
-            ink.strokeWidth=s*(if(hour) .012f else .006f)
-            ink.color=if(hour) Color.BLACK else 0xff9b9da2.toInt()
-            drawLine(0f,-s*.454f,0f,-s*(if(hour) .426f else .436f),ink)
-            rotate(6f)
+        withSave {
+            translate(x,y)
+            ink.strokeCap=Paint.Cap.ROUND
+            for(i in 0..59) {
+                val hour=i%5==0
+                ink.strokeWidth=s*(if(hour) .012f else .006f)
+                ink.color=if(hour) Color.BLACK else 0xff9b9da2.toInt()
+                drawLine(0f,-s*.454f,0f,-s*(if(hour) .426f else .436f),ink)
+                rotate(6f)
+            }
+            if(s>=90*resources.displayMetrics.density) for(i in 1..12) {
+                val a=i*Math.PI/6
+                caption(i.toString(),kotlin.math.sin(a).toFloat()*s*.355f,-kotlin.math.cos(a).toFloat()*s*.355f,s*.082f,s*.14f,Color.BLACK,false)
+            }
+            fun hand(angle:Float,length:Float,stroke:Float) {
+                withSave {
+                    rotate(angle)
+                    ink.strokeWidth=s*stroke
+                    ink.color=0xff18191e.toInt()
+                    drawLine(0f,0f,0f,-s*length,ink)
+                }
+            }
+            val m=clock.get(Calendar.MINUTE)
+            hand(clock.get(Calendar.HOUR)*30f+m*.5f,.22f,.031f)
+            hand(m*6f,.33f,.019f)
+            ink.color=0xffff5045.toInt()
+            drawCircle(0f,0f,.022f*s,ink)
         }
-        if(s>=90*resources.displayMetrics.density) for(i in 1..12) {
-            val a=i*Math.PI/6
-            caption(i.toString(),kotlin.math.sin(a).toFloat()*s*.355f,-kotlin.math.cos(a).toFloat()*s*.355f,s*.082f,s*.14f,Color.BLACK,false)
-        }
-        fun hand(angle:Float,length:Float,stroke:Float) {
-            save()
-            rotate(angle)
-            ink.strokeWidth=s*stroke
-            ink.color=0xff18191e.toInt()
-            drawLine(0f,0f,0f,-s*length,ink)
-            restore()
-        }
-        val m=clock.get(Calendar.MINUTE)
-        hand(clock.get(Calendar.HOUR)*30f+m*.5f,.22f,.031f)
-        hand(m*6f,.33f,.019f)
-        ink.color=0xffff5045.toInt()
-        drawCircle(0f,0f,.022f*s,ink)
-        restore()
     }
     override fun onDraw(canvas:Canvas)=with(canvas) {
         val availableW=this@IslandTileView.width.toFloat()
@@ -192,85 +195,84 @@ class IslandTileView(context:Context,private val id:String):View(context) {
         val h=w/ratio
         val s=min(w,h)
         if(s<=0) return@with
-        save()
-        translate((availableW-w)/2,(availableH-h)/2)
-        if(id==QUICK_SEARCH_KEY) {
-            val r=h*.5f
-            ink.color=0x32ffffff
-            drawRoundRect(0f,0f,w,h,r,r,ink)
+        withSave {
+            translate((availableW-w)/2,(availableH-h)/2)
+            if(id==QUICK_SEARCH_KEY) {
+                val r=h*.5f
+                ink.color=0x32ffffff
+                drawRoundRect(0f,0f,w,h,r,r,ink)
+                ink.style=Paint.Style.STROKE
+                ink.color=0x40ffffff
+                ink.strokeWidth=dp*.85f
+                drawRoundRect(dp/2,dp/2,w-dp/2,h-dp/2,r,r,ink)
+                ink.style=Paint.Style.FILL
+                if(compact) icon(w/2,h/2,h*.46f)
+                else {
+                    ink.typeface=medium
+                    val placement=searchPlacement(w,h)
+                    icon(placement.iconCenter,h/2,h*.45f)
+                    val hint=tr(R.string.lab_search_173,engine.label)
+                    ink.textSize=h*.35f
+                    ink.textSize*= (placement.textWidth/ink.measureText(hint).coerceAtLeast(1f)).coerceIn(.84f,1f)
+                    val visible=android.text.TextUtils.ellipsize(hint,ink,placement.textWidth,android.text.TextUtils.TruncateAt.END)
+                    ink.textAlign=Paint.Align.LEFT
+                    ink.color=0xeaffffff.toInt()
+                    drawText(visible.toString(),placement.textStart,(h-ink.ascent()-ink.descent())/2,ink)
+                    ink.textAlign=Paint.Align.CENTER
+                }
+                return@withSave
+            }
+            val x=w/2
+            val y=h/2
+            val wide=w>h*1.36f
+            val glyphScale=if(wide) (iconScale/100f).coerceIn(.85f,1.15f) else 1f
+            val radius=if(wide && (id==CLOCK_KEY || id==WEATHER_KEY)) s*.5f else min(s*.26f,23*dp)
+            ink.shader=gradient
+            ink.color=Color.WHITE
+            drawRoundRect(0f,0f,w,h,radius,radius,ink)
+            ink.shader=null
             ink.style=Paint.Style.STROKE
-            ink.color=0x40ffffff
-            ink.strokeWidth=dp*.85f
-            drawRoundRect(dp/2,dp/2,w-dp/2,h-dp/2,r,r,ink)
+            ink.strokeWidth=resources.displayMetrics.density
+            ink.color=0x30ffffff
+            drawRoundRect(0f,0f,w,h,radius,radius,ink)
             ink.style=Paint.Style.FILL
-            if(compact) icon(w/2,h/2,h*.46f)
-            else {
-                ink.typeface=medium
-                val placement=searchPlacement(w,h)
-                icon(placement.iconCenter,h/2,h*.45f)
-                val hint=tr(R.string.lab_search_173,engine.label)
-                ink.textSize=h*.35f
-                ink.textSize*= (placement.textWidth/ink.measureText(hint).coerceAtLeast(1f)).coerceIn(.84f,1f)
-                val visible=android.text.TextUtils.ellipsize(hint,ink,placement.textWidth,android.text.TextUtils.TruncateAt.END)
-                ink.textAlign=Paint.Align.LEFT
-                ink.color=0xeaffffff.toInt()
-                drawText(visible.toString(),placement.textStart,(h-ink.ascent()-ink.descent())/2,ink)
-                ink.textAlign=Paint.Align.CENTER
-            }
-            restore()
-            return@with
-        }
-        val x=w/2
-        val y=h/2
-        val wide=w>h*1.36f
-        val glyphScale=if(wide) (iconScale/100f).coerceIn(.85f,1.15f) else 1f
-        val radius=if(wide && (id==CLOCK_KEY || id==WEATHER_KEY)) s*.5f else min(s*.26f,23*dp)
-        ink.shader=gradient
-        ink.color=Color.WHITE
-        drawRoundRect(0f,0f,w,h,radius,radius,ink)
-        ink.shader=null
-        ink.style=Paint.Style.STROKE
-        ink.strokeWidth=resources.displayMetrics.density
-        ink.color=0x30ffffff
-        drawRoundRect(0f,0f,w,h,radius,radius,ink)
-        ink.style=Paint.Style.FILL
-        val charge=if(battery in 0..100) "$battery%" else "—"
-        val storage=if(used>=0) "$used%" else "—"
-        when(id) {
-            ANALOG_KEY -> dial(x,y,s)
-            CLOCK_KEY -> {
-                if(wide) icon(w*.20f,y,s*.37f*glyphScale)
-                caption(time,if(wide) w*.615f else x,y,s*.35f,w*(if(wide) .59f else .86f))
-            }
-            CALENDAR_KEY -> {
-                caption(month,x,y-s*.225f,s*.18f,w*.82f,0xfff14d45.toInt())
-                caption(day,x,y+s*.105f,s*.46f,w*.82f,0xff17171b.toInt())
-            }
-            BATTERY_KEY,STORAGE_KEY -> {
-                val power=id==BATTERY_KEY
-                val center=if(wide) s*.55f else x
-                ring(center,y,s*.37f,if(power) battery else used,if(power) 0xff6cf3b1.toInt() else 0xff68bfff.toInt())
-                caption(if(power) charge else storage,center,y,s*.177f,s*.56f)
-                if(power) icon(center,y+s*.305f,s*.16f)
-                if(wide) caption(if(power) title else space,(w+s)/2,y,s*.24f,(w-s)*.88f)
-            }
-            SUMMARY_KEY -> {
-                caption(time,w*.245f,h*.37f,s*.27f,w*.4f)
-                caption(date,w*.245f,h*.66f,s*.15f,w*.4f,0xffcdd2ed.toInt(),false)
-                val r=min(w*.095f,h*.265f)
-                ring(w*.595f,y,r,battery,0xff69eda1.toInt())
-                ring(w*.85f,y,r,used,0xff70bcff.toInt())
-                caption(charge,w*.595f,y,r*.51f,r*1.55f)
-                caption(storage,w*.85f,y,r*.51f,r*1.55f)
-                caption(tr(R.string.battery_tile),w*.595f,y+r*.96f,r*.36f,w*.21f)
-                caption(tr(R.string.storage_tile),w*.85f,y+r*.96f,r*.36f,w*.21f)
-            }
-            else -> {
-                val label=if(id==ROTATION_KEY && mode!=RotationMode.SYSTEM) mode.shortLabel else title
-                icon(if(wide) s*.52f else x,y,s*glyphScale*if(id==WEATHER_KEY) .78f else .55f)
-                if(wide) caption(label,(w+s)/2,y,s*.25f,(w-s)*.85f,strong=false)
+            val charge=if(battery in 0..100) "$battery%" else "—"
+            val storage=if(used>=0) "$used%" else "—"
+            when(id) {
+                ANALOG_KEY -> dial(x,y,s)
+                CLOCK_KEY -> {
+                    if(wide) icon(w*.20f,y,s*.37f*glyphScale)
+                    caption(time,if(wide) w*.615f else x,y,s*.35f,w*(if(wide) .59f else .86f))
+                }
+                CALENDAR_KEY -> {
+                    caption(month,x,y-s*.225f,s*.18f,w*.82f,0xfff14d45.toInt())
+                    caption(day,x,y+s*.105f,s*.46f,w*.82f,0xff17171b.toInt())
+                }
+                BATTERY_KEY,STORAGE_KEY -> {
+                    val power=id==BATTERY_KEY
+                    val center=if(wide) s*.55f else x
+                    ring(center,y,s*.37f,if(power) battery else used,if(power) 0xff6cf3b1.toInt() else 0xff68bfff.toInt())
+                    caption(if(power) charge else storage,center,y,s*.177f,s*.56f)
+                    if(power) icon(center,y+s*.305f,s*.16f)
+                    if(wide) caption(if(power) title else space,(w+s)/2,y,s*.24f,(w-s)*.88f)
+                }
+                SUMMARY_KEY -> {
+                    caption(time,w*.245f,h*.37f,s*.27f,w*.4f)
+                    caption(date,w*.245f,h*.66f,s*.15f,w*.4f,0xffcdd2ed.toInt(),false)
+                    val r=min(w*.095f,h*.265f)
+                    ring(w*.595f,y,r,battery,0xff69eda1.toInt())
+                    ring(w*.85f,y,r,used,0xff70bcff.toInt())
+                    caption(charge,w*.595f,y,r*.51f,r*1.55f)
+                    caption(storage,w*.85f,y,r*.51f,r*1.55f)
+                    caption(tr(R.string.battery_tile),w*.595f,y+r*.96f,r*.36f,w*.21f)
+                    caption(tr(R.string.storage_tile),w*.85f,y+r*.96f,r*.36f,w*.21f)
+                }
+                else -> {
+                    val label=if(id==ROTATION_KEY && mode!=RotationMode.SYSTEM) mode.shortLabel else title
+                    icon(if(wide) s*.52f else x,y,s*glyphScale*if(id==WEATHER_KEY) .78f else .55f)
+                    if(wide) caption(label,(w+s)/2,y,s*.25f,(w-s)*.85f,strong=false)
+                }
             }
         }
-        restore()
     }
 }

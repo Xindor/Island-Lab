@@ -1,5 +1,7 @@
 package studio.evk.islandlab
 
+import androidx.core.graphics.withSave
+
 import android.animation.ValueAnimator
 import android.app.Notification
 import android.app.Person
@@ -76,11 +78,11 @@ class EventView(context:Context,private val signal:Signal):View(context) {
             brush.shader=null
             brush.color=Color.WHITE
             if(kind==Kind.DOWNLOAD || kind==Kind.CALL && (signal.incoming || avatar!=null && signal.owner.contains("telegram"))) {
-                val depth=save()
-                clipPath(crop)
-                appIcon.setBounds(6,5,28,27)
-                appIcon.draw(this)
-                restoreToCount(depth)
+                withSave {
+                    clipPath(crop)
+                    appIcon.setBounds(6,5,28,27)
+                    appIcon.draw(this)
+                }
             }
             when(kind) {
                 Kind.DOWNLOAD -> {
@@ -96,12 +98,12 @@ class EventView(context:Context,private val signal:Signal):View(context) {
                 }
                 Kind.CALL -> {
                     if(signal.incoming || avatar!=null && signal.owner.contains("telegram")) {
-                        val depth=save()
-                        translate(w-16f,16f)
-                        if(signal.incoming) rotate(8f*sin(t*21))
-                        phone.setBounds(-7,-7,7,7)
-                        phone.draw(this)
-                        restoreToCount(depth)
+                        withSave {
+                            translate(w-16f,16f)
+                            if(signal.incoming) rotate(8f*sin(t*21))
+                            phone.setBounds(-7,-7,7,7)
+                            phone.draw(this)
+                        }
                     } else {
                         phone.setBounds(8,10,20,22)
                         phone.draw(this)

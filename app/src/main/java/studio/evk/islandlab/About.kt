@@ -372,7 +372,11 @@ fun Credits() {
     Lead(tr(R.string.lab_credits))
     Hint(tr(R.string.lab_dynamic_motion_2_5_behavior_was_studied))
     Lead("Apache License 2.0")
-    Hint("Miuix 0.9.4 · compose-miuix-ui\nAndroidX, Jetpack Compose · Android Open Source Project\nKotlin, kotlinx.coroutines · JetBrains")
-    val license = remember { context.assets.open("Apache-2.0.txt").bufferedReader().use { it.readText() } }
+    Hint("Island Lab · Xindor (EVK Studio)\nMiuix 0.9.4 · compose-miuix-ui\nAndroidX, Jetpack Compose · Android Open Source Project\nKotlin, kotlinx.coroutines, Compose Multiplatform · JetBrains\nGuava ListenableFuture · Google\nPoko · Drew Hamilton\nJSpecify · JSpecify contributors")
+    val license = remember {
+        listOf("Apache-2.0.txt", "MaterialKolor-MIT.txt").joinToString("\n\nMaterialKolor 5.0.1\n\n") { file ->
+            context.assets.open(file).bufferedReader().use { it.readText().trimEnd() }
+        }
+    }
     Group { Text(license, modifier = Modifier.padding(18.dp), fontSize = 13.sp) }
 }

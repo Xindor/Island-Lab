@@ -24,12 +24,9 @@
     <string name="ui_status_connected">"Подключено"</string>
     <string name="ui_status_needed">"Нужно"</string>
     <string name="ui_status_optional">"По желанию"</string>
-    <string name="ui_autostart_short">"Автозапуск"</string>
-    <string name="ui_battery_saver_short">"Контроль активности"</string>
     <string name="ui_open_short">"Открыть"</string>
     <string name="ui_charging_mode">"Режим зарядки"</string>
     <string name="ui_animation_curve">"Стиль анимации"</string>
-    <string name="ui_preview_mode">"Предпросмотр"</string>
     <string name="ui_checklist_accessibility">"Служба спецвозможностей"</string>
     <string name="ui_checklist_notifications">"Доступ к уведомлениям"</string>
     <string name="ui_checklist_capsule">"Размер острова"</string>
@@ -40,18 +37,8 @@
     <string name="ui_cat_island_lab">"Island Lab"</string>
     <string name="ui_cat_xiaomi">"Xiaomi"</string>
     <string name="ui_cat_android">"Android"</string>
-    <string name="ui_sheet_expand">"Развернуть на весь экран"</string>
-    <string name="ui_sheet_collapse">"Свернуть панель"</string>
-    <string name="ui_tag_clock">"Часы"</string>
-    <string name="ui_tag_configurable">"Настраивается"</string>
-    <string name="ui_show_hidden_widgets">"Скрытые"</string>
-    <string name="ui_matches_in_category">"Совпадений в «%2$s»: %1$d"</string>
-    <string name="ui_builtin_section_hint">"Встроенные плитки Island Lab для панели острова."</string>
-    <string name="ui_xiaomi_section_hint">"Виджеты HyperOS и Xiaomi, включая системные часы."</string>
-    <string name="ui_android_section_hint">"Сторонние и стандартные виджеты Android."</string>
     <string name="ui_empty_category">"В этой категории виджеты не найдены."</string>
     <string name="ui_loading_widgets">"Загрузка виджетов…"</string>
-    <string name="ui_add_tile">"Добавить"</string>
 
     <string name="ui_preview_bg_dark">"Тёмный"</string>
     <string name="ui_preview_bg_light">"Светлый"</string>

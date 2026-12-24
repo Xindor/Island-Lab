@@ -24,12 +24,9 @@
     <string name="ui_status_connected">"Connected"</string>
     <string name="ui_status_needed">"Needed"</string>
     <string name="ui_status_optional">"Optional"</string>
-    <string name="ui_autostart_short">"Autostart"</string>
-    <string name="ui_battery_saver_short">"Battery saver"</string>
     <string name="ui_open_short">"Open"</string>
     <string name="ui_charging_mode">"Charging mode"</string>
     <string name="ui_animation_curve">"Animation style"</string>
-    <string name="ui_preview_mode">"Preview"</string>
     <string name="ui_checklist_accessibility">"Accessibility service"</string>
     <string name="ui_checklist_notifications">"Notification access"</string>
     <string name="ui_checklist_capsule">"Island size"</string>
@@ -40,18 +37,8 @@
     <string name="ui_cat_island_lab">"Island Lab"</string>
     <string name="ui_cat_xiaomi">"Xiaomi"</string>
     <string name="ui_cat_android">"Android"</string>
-    <string name="ui_sheet_expand">"Expand to fullscreen"</string>
-    <string name="ui_sheet_collapse">"Collapse sheet"</string>
-    <string name="ui_tag_clock">"Clock"</string>
-    <string name="ui_tag_configurable">"Configurable"</string>
-    <string name="ui_show_hidden_widgets">"Hidden"</string>
-    <string name="ui_matches_in_category">"%1$d matches in %2$s"</string>
-    <string name="ui_builtin_section_hint">"Built-in Island Lab tiles tuned for the island panel."</string>
-    <string name="ui_xiaomi_section_hint">"HyperOS and Xiaomi widgets, including exposed clocks."</string>
-    <string name="ui_android_section_hint">"Third-party and standard Android app widgets."</string>
     <string name="ui_empty_category">"No widgets found in this category."</string>
     <string name="ui_loading_widgets">"Loading widgets…"</string>
-    <string name="ui_add_tile">"Add"</string>
 
     <string name="ui_preview_bg_dark">"Dark"</string>
     <string name="ui_preview_bg_light">"Light"</string>
@@ -69,4 +56,6 @@
     <string name="analog_tile">Analog clock</string>
     <string name="storage_tile">Storage</string>
     <string name="summary_tile">Device overview</string>
+    <string name="event_record_time" translatable="false">"●  %1$s"</string>
+    <string name="event_call_source" translatable="false">"%1$s  ·  %2$s"</string>
 </resources>

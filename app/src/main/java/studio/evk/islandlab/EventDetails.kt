@@ -54,8 +54,8 @@ class EventDetails(context:Context,private val signal:Signal,level:Int?,private 
     }
     private fun tick() {
         val time=elapsedLabel(started)
-        if(kind==Kind.RECORD) subtitle.text="●  $time"
-        if(kind==Kind.CALL) subtitle.text=(if(signal.incoming) tr(R.string.lab_incoming_call) else time)+"  ·  "+appName
+        if(kind==Kind.RECORD) subtitle.text=tr(R.string.event_record_time, time)
+        if(kind==Kind.CALL) subtitle.text=tr(R.string.event_call_source, if(signal.incoming) tr(R.string.lab_incoming_call) else time, appName)
     }
     private val timer=object:Runnable {
         override fun run() { tick();postDelayed(this,1000) }

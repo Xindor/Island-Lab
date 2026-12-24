@@ -737,7 +737,7 @@ class IslandService : AccessibilityService() {
             y = (if (land) cy-h/2+shift else if (open) max(safeTop,cy+thickness/2)+dp(3) else cy-h/2+inset).coerceIn(0,sh-h)
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             setFitInsetsTypes(0)
-            if (Build.VERSION.SDK_INT>=34) setCanPlayMoveAnimation(false)
+            setCanPlayMoveAnimation(false)
             title = "Island Lab"
         }
         val root = window ?: Capsule()
