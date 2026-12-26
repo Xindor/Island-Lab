@@ -11,8 +11,8 @@ android {
         applicationId = "studio.evk.islandlab"
         minSdk = 34
         targetSdk = 37
-        versionCode = 21
-        versionName = "1.0.0"
+        versionCode = 22
+        versionName = "1.0.1"
     }
     buildTypes {
         getByName("release") {

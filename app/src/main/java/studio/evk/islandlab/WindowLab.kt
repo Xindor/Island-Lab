@@ -177,7 +177,6 @@ private val appIcons=android.util.LruCache<String,ImageBitmap>(72)
     val saved=WindowSize.saved(model.config.s(key))
     var size by rememberSaveable(id) { mutableStateOf(saved ?: WindowSize.PHONE) }
     var message by rememberSaveable(id) { mutableStateOf("") }
-    val available=context.floatingLauncher()!=null
     Group {
         ArrowPreference(title=target?.name ?: tr(R.string.lab_choose_app_350),
             summary=if (target==null) null else tr(R.string.lab_change_app),
@@ -186,8 +185,6 @@ private val appIcons=android.util.LruCache<String,ImageBitmap>(72)
                 else Badge(Mark.ADD,0xff2286ff)
             },onClick=pick)
     }
-    val canLaunch=available || size==WindowSize.APP
-    if(!available) Hint(tr(R.string.lab_floating_window_service_unavailable_choose_open_as))
     Lead(tr(R.string.lab_window_size))
     val colors=MiuixTheme.colorScheme
     Group {
@@ -201,14 +198,14 @@ private val appIcons=android.util.LruCache<String,ImageBitmap>(72)
             }
         }
     }
-    Action(if(size==WindowSize.APP) tr(R.string.lab_open_app) else tr(R.string.lab_open_window),enabled=target!=null && canLaunch) {
+    Action(if(size==WindowSize.APP) tr(R.string.lab_open_app) else tr(R.string.lab_open_window),enabled=target!=null) {
         message=context.launchTarget(id,size)
     }
     if(target!=null) {
         val favorites=model.config.favorites
         val configured=id in favorites && (saved ?: WindowSize.PHONE)==size
         Action(if(configured) tr(R.string.lab_saved_for_panel) else tr(R.string.lab_save_for_panel),
-            secondary=true,enabled=canLaunch && !configured) {
+            secondary=true,enabled=!configured) {
             model.set(key,size.name)
             if(id !in favorites) model.layout(model.config.grid.add(id))
             message=""

@@ -139,8 +139,6 @@ class PolicyTest {
         assertNull(WindowSize.saved(""))
         assertEquals(WindowSize.SQUARE,WindowSize.saved("TASKBAR,SECOND,78,54,50,50"))
         assertEquals(WindowSize.PHONE,WindowSize.saved("FIRST"))
-        assertFalse(WindowSize.entries.any { it.code == "half_left" })
-        assertEquals("half_right",WindowSize.SQUARE.code)
     }
     @Test fun centerRecoveryRespectsInsetsInBothOrientations() {
         for(a in listOf(WindowBox(0,130,1220,2610),WindowBox(131,48,2664,1130),WindowBox(6,4,98,54))) {

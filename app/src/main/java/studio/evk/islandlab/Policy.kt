@@ -88,19 +88,20 @@ class Revision {
     fun valid(value: Long) = current == value
 }
 
-enum class WindowSize(private val labelText: () -> String, val code: String) {
-    PHONE({ tr(R.string.lab_large) }, "phone_size"),
-    STANDARD({ tr(R.string.lab_tall) }, "standard"),
-    LARGE({ tr(R.string.lab_large_vertical) }, "large"),
-    MAX({ tr(R.string.lab_max) }, "fullscreen"),
-    SQUARE({ tr(R.string.lab_square) }, "half_right"),
-    APP({ tr(R.string.lab_open_as_app) }, "launcher");
+enum class WindowSize(private val labelText: () -> String) {
+    PHONE({ tr(R.string.lab_large) }),
+    STANDARD({ tr(R.string.lab_tall) }),
+    LARGE({ tr(R.string.lab_large_vertical) }),
+    MAX({ tr(R.string.lab_max) }),
+    SQUARE({ tr(R.string.lab_square) }),
+    APP({ tr(R.string.lab_open_as_app) });
 
     val label: String get() = labelText()
 
     companion object {
         fun selected(value: String) = saved(value) ?: PHONE
         fun saved(value: String): WindowSize? {
+            // Older layouts stored the preset between the launcher name and the bounds.
             val key = if (value.startsWith("TASKBAR,")) value.substringAfter(',').substringBefore(',') else value
             return when(key) {
                 "SECOND" -> SQUARE

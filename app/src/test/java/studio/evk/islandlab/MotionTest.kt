@@ -45,7 +45,6 @@ class MotionTest {
     @Test fun enlargedWindowIsDefaultForNewAndOldSettings() {
         for(key in listOf("","obsolete","NORMAL","TASKBAR,NORMAL,78,54,50,50"))
             assertEquals(WindowSize.PHONE,WindowSize.selected(key))
-        assertEquals("phone_size",WindowSize.PHONE.code)
         assertEquals(WindowSize.STANDARD,WindowSize.selected("STANDARD"))
         assertEquals(WindowSize.APP,WindowSize.selected("APP"))
     }

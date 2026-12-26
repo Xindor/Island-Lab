@@ -274,7 +274,6 @@
     <string name="lab_select">"Вибір"</string>
     <string name="lab_choose_app_350">"Вибрати застосунок"</string>
     <string name="lab_change_app">"Змінити застосунок"</string>
-    <string name="lab_floating_window_service_unavailable_choose_open_as">"Служба плаваючих вікон недоступна. Виберіть «Відкрити як застосунок»."</string>
     <string name="lab_open_app">"Відкрити застосунок"</string>
     <string name="lab_open_window">"Відкрити вікно"</string>
     <string name="lab_saved_for_panel">"Збережено для панелі"</string>
@@ -287,7 +286,6 @@
     <string name="lab_centered_launch_requested_hyperos_may_keep_the">"Запитано запуск по центру. HyperOS може зберегти попереднє положення."</string>
     <string name="lab_couldn_t_request_centered_launch">"Не вдалося запитати запуск у центрі"</string>
     <string name="lab_app_unavailable">"Застосунок недоступний"</string>
-    <string name="lab_no_app_set_for_floating_windows">"Немає застосунку для плаваючих вікон"</string>
     <string name="lab_request_sent">"Запит надіслано"</string>
     <string name="lab_request_sent_367">"Запит надіслано · "</string>
     <string name="lab_invalid_parameters">"Недійсні параметри"</string>

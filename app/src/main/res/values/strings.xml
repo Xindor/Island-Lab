@@ -274,7 +274,6 @@
     <string name="lab_select">"Select"</string>
     <string name="lab_choose_app_350">"Choose app"</string>
     <string name="lab_change_app">"Change app"</string>
-    <string name="lab_floating_window_service_unavailable_choose_open_as">"Floating window service unavailable. Choose \"Open as app\"."</string>
     <string name="lab_open_app">"Open app"</string>
     <string name="lab_open_window">"Open window"</string>
     <string name="lab_saved_for_panel">"Saved for panel"</string>
@@ -287,7 +286,6 @@
     <string name="lab_centered_launch_requested_hyperos_may_keep_the">"Centered launch requested. HyperOS may keep the previous position."</string>
     <string name="lab_couldn_t_request_centered_launch">"Couldn\'t request centered launch"</string>
     <string name="lab_app_unavailable">"App unavailable"</string>
-    <string name="lab_no_app_set_for_floating_windows">"No app set for floating windows"</string>
     <string name="lab_request_sent">"Request sent"</string>
     <string name="lab_request_sent_367">"Request sent · "</string>
     <string name="lab_invalid_parameters">"Invalid parameters"</string>

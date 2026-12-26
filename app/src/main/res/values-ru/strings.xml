@@ -274,7 +274,6 @@
     <string name="lab_select">"Выбор"</string>
     <string name="lab_choose_app_350">"Выбрать приложение"</string>
     <string name="lab_change_app">"Сменить приложение"</string>
-    <string name="lab_floating_window_service_unavailable_choose_open_as">"Служба плавающих окон недоступна. Выберите «Открыть как приложение»."</string>
     <string name="lab_open_app">"Открыть приложение"</string>
     <string name="lab_open_window">"Открыть окно"</string>
     <string name="lab_saved_for_panel">"Сохранено для панели"</string>
@@ -287,7 +286,6 @@
     <string name="lab_centered_launch_requested_hyperos_may_keep_the">"Запрошен запуск по центру. HyperOS может сохранить прежнее положение."</string>
     <string name="lab_couldn_t_request_centered_launch">"Не удалось запросить запуск в центре"</string>
     <string name="lab_app_unavailable">"Приложение недоступно"</string>
-    <string name="lab_no_app_set_for_floating_windows">"Нет приложения для плавающих окон"</string>
     <string name="lab_request_sent">"Запрос отправлен"</string>
     <string name="lab_request_sent_367">"Запрос отправлен · "</string>
     <string name="lab_invalid_parameters">"Неверные параметры"</string>

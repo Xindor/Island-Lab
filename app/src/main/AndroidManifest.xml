@@ -8,8 +8,6 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <package android:name="com.farmerbb.taskbar"/>
-        <package android:name="com.farmerbb.taskbar.paid"/>
     </queries>
     <application android:localeConfig="@xml/locales_config" android:name=".IslandApp" android:allowBackup="false" android:dataExtractionRules="@xml/no_backup" android:label="Island Lab"
         android:theme="@style/AppTheme" android:icon="@mipmap/island_launcher" android:supportsRtl="true">
