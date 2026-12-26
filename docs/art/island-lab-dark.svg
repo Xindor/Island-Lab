@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 430" width="1320" height="430" role="img" aria-labelledby="title desc">
+<title id="title">Island Lab</title>
+<desc id="desc">A green call waveform in the island over blue mountains at dusk. A dynamic island for Xiaomi HyperOS by EVK Studio.</desc>
+<defs>
+  <linearGradient id="sky" x2=".92" y2=".37">
+    <stop stop-color="#06102e"/><stop offset=".45" stop-color="#102c72"/><stop offset=".76" stop-color="#2975ea"/><stop offset="1" stop-color="#64c9fe"/>
+  </linearGradient>
+  <radialGradient id="sun"><stop stop-color="#fff9de"/><stop offset=".4" stop-color="#ecfaff" stop-opacity=".8"/><stop offset="1" stop-color="#81faff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ridge" x2=".8" y2=".32"><stop stop-color="#102271"/><stop offset=".66" stop-color="#346efa"/><stop offset="1" stop-color="#84dcff"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#4a9eff"/><stop offset="1" stop-color="#05278c"/></linearGradient>
+  <linearGradient id="stone" x2=".8" y2=".52"><stop stop-color="#070a22"/><stop offset=".68" stop-color="#0c1d5e"/><stop offset="1" stop-color="#174de0"/></linearGradient>
+  <linearGradient id="logo" x2=".74" y2="1"><stop stop-color="#70c9ff"/><stop offset="1" stop-color="#1658f6"/></linearGradient>
+  <linearGradient id="wave"><stop stop-color="#37ef7e"/><stop offset="1" stop-color="#b6fb7b"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-80%" width="160%" height="300%"><feDropShadow dx="0" dy="15" stdDeviation="18" flood-color="#041860" flood-opacity=".45"/></filter>
+  <clipPath id="frame"><rect width="1320" height="430" rx="48"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1320" height="430" fill="url(#sky)"/>
+  <ellipse cx="1030" cy="298" rx="430" ry="309" fill="url(#sun)"/>
+  <g fill="none" stroke="#cff6ff" opacity=".23">
+    <circle cx="1010" cy="280" r="213"/><circle cx="1010" cy="280" r="265"/><circle cx="1010" cy="280" r="317"/>
+  </g>
+  <circle cx="1010" cy="288" r="73" fill="#fffef3"/>
+  <path fill="url(#ridge)" d="M0 348Q110 277 272 306T491 309C566 305 632 226 708 236S821 310 950 308L1100 344H0Z"/>
+  <path fill="#5ab3ff" d="M1320 192C1221 206 1161 291 1044 301Q968 314 902 349H1320Z"/>
+  <path fill="url(#sea)" d="M0 323H1320V430H0Z"/>
+  <path fill="#c7faff" d="M854 323H1190L998 329L1102 333L954 338L1019 339L1085 344L934 348L1026 351L963 355L1088 358L1008 361L918 358L969 354L869 350L967 344L903 339L942 336L823 331L973 327Z" opacity=".6"/>
+  <path fill="#2555c4" d="M1320 235C1172 252 1200 311 1031 324Q1211 343 1320 329Z"/>
+  <path fill="url(#stone)" d="M0 309C173 311 270 380 486 322C608 289 653 253 729 291Q821 342 938 354C816 369 706 359 624 374S538 419 361 430H0Z"/>
+  <path fill="#081744" d="M1320 278C1233 293 1171 358 1108 364C984 378 865 373 787 430H1320Z"/>
+  <path fill="#060d29" d="M0 313C149 322 171 382 345 367S624 382 670 430H0Z"/>
+  <g transform="translate(80 49)">
+    <rect width="62" height="62" rx="18" fill="url(#logo)"/>
+    <rect x="10" y="21" width="42" height="20" rx="10" fill="white"/><circle cx="21" cy="31" r="6" fill="#1474ff"/>
+    <path stroke="#cfe3ff" stroke-width="3" stroke-linecap="round" d="M33 31h11"/>
+    <text x="86" y="41" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="5" fill="#d0e6ff">EVK STUDIO</text>
+  </g>
+  <g font-family="Arial,sans-serif" fill="white">
+    <text x="73" y="216" font-size="116" font-weight="700" letter-spacing="-6">Island Lab</text>
+    <text x="80" y="273" font-size="35" letter-spacing="-.6" fill="#dbedff">Dynamic Island for HyperOS</text>
+  </g>
+  <g transform="translate(799 120)" filter="url(#shadow)">
+    <rect width="422" height="107" rx="53.5" fill="#05070d" stroke="#617ca0" stroke-width="2"/>
+    <path transform="translate(37 33) scale(1.8)" fill="#4de782" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2q.5-.6 1.2-.3a12 12 0 0 0 4.4.8q1 0 1 1V21q0 1-1 1A19 19 0 0 1 2 3q0-1 1-1h4.3q1 0 1 1 0 2.2.8 4.4.3.7-.3 1.2Z"/>
+    <text x="89" y="68" font-size="41" font-weight="bold" fill="#4de782" font-family="Arial,sans-serif">0:42</text>
+    <path d="M258 52v4 M266 50v8 M274 47.5v13 M282 43v22 M290 38v32 M298 28v52 M306 34v40 M314 42v24 M322 46v16 M330 43v22 M338 37.5v33 M346 43v22 M354 48v12 M362 49.5v9 M370 51v6 M378 52.5v3 M386 52v4" fill="none" stroke="url(#wave)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g>
+</svg>

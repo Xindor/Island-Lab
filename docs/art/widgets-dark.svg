@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" width="360" height="286" font-family="Arial,sans-serif" font-weight="700">
+<title>Widgets</title>
+<defs>
+  <linearGradient id="g" x2=".96" y2=".36"><stop stop-color="#342955"/><stop offset="1" stop-color="#1d1b2a"/></linearGradient>
+  <linearGradient id="edge" x2=".82" y2=".6"><stop stop-color="#a589ef"/><stop offset="1" stop-color="#a589ef" stop-opacity=".33"/></linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="357" height="283" rx="33" stroke="url(#edge)" stroke-width="3" fill="url(#g)"/>
+<path d="M0 132Q224 182 360 43V91Q225 199 0 135Z" fill="#fff" opacity=".047"/>
+<rect x="49" y="38" width="262" height="144" rx="32" fill="#18214b"/>
+<rect x="65" y="54" width="112" height="112" rx="21" fill="#fafbff"/>
+<path d="M121 65v6" transform="rotate(0 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(30 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(60 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(90 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(120 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(150 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(180 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(210 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(240 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(270 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(300 121 110)" stroke="#6979ab" stroke-width="3"/><path d="M121 65v6" transform="rotate(330 121 110)" stroke="#6979ab" stroke-width="3"/>
+<path d="M101 98l20 12 24-20" fill="none" stroke="#141a32" stroke-width="7" stroke-linecap="round"/><circle cx="121" cy="110" r="4" fill="#f55d52"/>
+<rect x="190" y="54" width="105" height="49" rx="16" fill="#383e75"/><rect x="203" y="69" width="30" height="18" rx="5" fill="#6aefaf"/><path d="M236 75v6" stroke="#6aefaf" stroke-width="3"/><text x="244" y="85" font-size="18" fill="#fff">82%</text><rect x="190" y="116" width="46" height="50" rx="13" fill="#5095ff"/><circle cx="211" cy="139" r="9" stroke="#fff" stroke-width="4" fill="none"/><path d="M218 146l7 7" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="248" y="116" width="47" height="50" rx="13" fill="white"/><path fill="#ff6363" d="M248 131q0-15 14-15h19q14 0 14 15Z"/><text x="271" y="157" font-size="24" text-anchor="middle" fill="#141a32">24</text>
+<text x="180" y="249" text-anchor="middle" font-size="34" letter-spacing="-1" fill="#ffffff">Widgets</text>
+</svg>

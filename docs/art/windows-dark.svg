@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 286" width="360" height="286" font-family="Arial,sans-serif" font-weight="700">
+<title>Window sizes</title>
+<defs>
+  <linearGradient id="g" x2=".96" y2=".36"><stop stop-color="#4a3025"/><stop offset="1" stop-color="#241e21"/></linearGradient>
+  <linearGradient id="edge" x2=".82" y2=".6"><stop stop-color="#ef995b"/><stop offset="1" stop-color="#ef995b" stop-opacity=".33"/></linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="357" height="283" rx="33" stroke="url(#edge)" stroke-width="3" fill="url(#g)"/>
+<path d="M0 132Q224 182 360 43V91Q225 199 0 135Z" fill="#fff" opacity=".047"/>
+<g stroke="#ffebdb" stroke-width="2">
+<rect x="56" y="26" width="140" height="135" rx="22" fill="#653539"/><rect x="104" y="46" width="145" height="136" rx="22" fill="#9d4e51"/><rect x="156" y="66" width="146" height="129" rx="22" fill="#fff6ee" /></g><g stroke-linecap="round" fill="none"><path d="M110 36h30M159 56h32M210 78h36" stroke-width="5" stroke="#f5b292"/><path d="M199 120v-20h20m21 61h20v-20m-61-41 22 22m39 39-22-22" stroke="#a04539" stroke-width="7" stroke-linejoin="round"/></g>
+<text x="180" y="249" text-anchor="middle" font-size="34" letter-spacing="-1" fill="#ffffff">Window sizes</text>
+</svg>

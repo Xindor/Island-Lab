@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a problem with Island Lab on your phone.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Hide personal information, notifications and account details in screenshots. Do not attach settings backups.
+  - type: input
+    id: version
+    attributes:
+      label: Island Lab version
+      description: Open About to find the version.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone, HyperOS version and Android version
+      placeholder: Xiaomi 14T Pro, HyperOS 4, Android …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature
+      options:
+        - Setup and permissions
+        - Events and animations
+        - Panel and widgets
+        - Floating windows
+        - Backup and restore
+        - Other
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For floating windows, include the app, preset and screen orientation. For widgets, name the provider.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
